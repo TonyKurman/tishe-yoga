@@ -31,3 +31,7 @@
 main { overflow-x: clip; }
 .contact-links { display: grid; justify-items: start; gap: 4px; }
 .contact-links .text-link { margin-right: 0; }
+
+.header .brand { padding-bottom: 15px; }
+.header .brand > span { font-size: 10px; letter-spacing: 0; }
+.contact-links .text-link { gap: .35em; }
