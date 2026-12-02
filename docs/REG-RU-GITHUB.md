@@ -2,50 +2,26 @@
 
 Для Виктории Носковой, преподавателя йоги. Обновлено 2 декабря 2026 года.
 
-**Сайт:** https://tonykurman.github.io/tishe-yoga/  
+**Сайт:** https://yogavika.ru/
 **Исходники:** https://github.com/TonyKurman/tishe-yoga
 
-## Можно ли показать сайт уже сейчас?
+## Где управлять доменом
 
-Да. Информационная версия уже открывается по [ссылке GitHub Pages](https://tonykurman.github.io/tishe-yoga/). Ею можно делиться бесплатно. Пока расписание, цены и запись демонстрационные.
+Домен зарегистрирован в кабинете Виктории на REG.RU до 1 декабря 2027 года. Основной адрес — [yogavika.ru](https://yogavika.ru/). Сайт размещён в GitHub Pages в репозитории TonyKurman/tishe-yoga. Расписание, цены и запись пока демонстрационные.
 
-Виктория зарегистрировала `yogavika.ru` до 1 декабря 2027 года. На момент проверки 2 декабря основной адрес и `www` указывали на `95.163.244.138`. До переключения пользуйтесь ссылкой GitHub Pages выше.
+## Настройки подключения
 
-Для информационной версии достаточно текущего размещения. Если основной задачей сайта станет продажа занятий и абонементов, подберём размещение, которое разрешает коммерческие операции. [Условия GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits)
+В REG.RU откройте **yogavika.ru → Управление → DNS-серверы и управление зоной**. Зону обслуживают `ns1.reg.ru` и `ns2.reg.ru`. Для сайта установлены записи из таблицы.
 
-## 1. Виктория добавляет одну запись в REG.RU
-
-Откройте **yogavika.ru → Управление → DNS-серверы и управление зоной → Добавить запись**. Выберите **TXT**. В поле «Поддомен» вставьте `_github-pages-challenge-TonyKurman`, в поле «Значение» — код из сообщения разработчика. Сохраните запись и сообщите разработчику. На этом шаге достаточно добавить TXT. Он подтверждает право подключить домен к сайту на GitHub Pages.
-
-## 2. Разработчик подтверждает домен и готовит переключение
-
-В аккаунте TonyKurman откройте [подтверждение yogavika.ru](https://github.com/settings/pages_verified_domains/yogavika.ru). Когда TXT появится в DNS, нажмите **Verify**. Сохраните TXT в зоне после проверки. Согласуйте с Викторией момент переключения, поскольку прежняя ссылка GitHub Pages может сразу начать перенаправлять посетителей на новый домен. [Подтверждение домена в GitHub](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/verifying-your-custom-domain-for-github-pages).
-
-Затем откройте [Settings → Pages проекта](https://github.com/TonyKurman/tishe-yoga/settings/pages). В **Custom domain** укажите свой настоящий домен без `https://` и без `/tishe-yoga/`, нажмите **Save**. Источник публикации оставьте **GitHub Actions**. Только после этого меняйте A/CNAME-записи. [Порядок подключения GitHub](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
-
-## 3. Настроить DNS на REG.RU — делает клиент
-
-Когда разработчик подтвердит готовность к переключению, откройте тот же раздел DNS в REG.RU. У домена уже указаны `ns1.reg.ru` и `ns2.reg.ru`. Для `@` замените A со значением `95.163.244.138` на записи из таблицы. Для `www` замените A с тем же адресом на CNAME. [Управление записями в REG.RU](https://help.reg.ru/support/dns-servery-i-nastroyka-zony/nastroyka-resursnykh-zapisey-dns/nastroyka-resursnykh-zapisey-dns-dlya-domena).
-
-Добавьте четыре A-записи для основного адреса и CNAME для `www`:
-
-| Тип | Имя / поддомен | Значение |
+| Тип | Поддомен | Значение |
 | --- | --- | --- |
 | A | `@` | `185.199.108.153` |
 | A | `@` | `185.199.109.153` |
 | A | `@` | `185.199.110.153` |
 | A | `@` | `185.199.111.153` |
-| CNAME | `www` | `tonykurman.github.io` |
+| CNAME | `www` | `tonykurman.github.io.` |
 
-TTL оставьте по умолчанию. Если панель требует точку в конце CNAME, используйте `tonykurman.github.io.`. Значение `www` содержит только имя хоста: без `https://`, без имени репозитория и без `/tishe-yoga/`.
-
-Старые конфликтующие A/AAAA/CNAME для `@` и `www` замените после проверки их назначения. MX/TXT почты сохраните. Не создавайте запись `*`. [Значения DNS из справки GitHub](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site).
-
-## 4. Дождаться проверки и включить HTTPS
-
-Владелец GitHub возвращается в **Settings → Pages**. После успешной DNS-проверки и выпуска сертификата включает **Enforce HTTPS**. Обновление DNS и доступность этой настройки могут потребовать до 24 часов. [HTTPS в GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/securing-your-github-pages-site-with-https).
-
-Проверьте основной домен и адрес с `www` на компьютере и телефоне. Должны открываться фотографии, меню, статьи и галерея, а браузер — показывать защищённое соединение. После подключения разработчик обновит абсолютный адрес изображения для предпросмотра ссылки.
+Сохраните также TXT-запись `_github-pages-challenge-TonyKurman`. Она подтверждает домен в GitHub. В [настройках проекта](https://github.com/TonyKurman/tishe-yoga/settings/pages) выбран домен `yogavika.ru` и источник публикации GitHub Actions. Сертификатом HTTPS управляет GitHub Pages.
 
 ## Как проверить сайт после подключения
 
