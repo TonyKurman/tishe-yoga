@@ -99,3 +99,28 @@ function recoverPhoto(image){
 }
 document.addEventListener('error',event=>recoverPhoto(event.target),true);
 document.querySelectorAll('img').forEach(image=>{if(image.complete&&!image.naturalWidth)recoverPhoto(image);});
+
+const musicList = $('.music-list');
+const musicFrame = $('#music-frame');
+const musicOpen = $('#music-open');
+
+musicList.addEventListener('click', event => {
+ const track = event.target.closest('a[data-track]');
+ if (!track || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+ event.preventDefault();
+
+ const activeTrack = musicList.querySelector('[aria-current]');
+ if (activeTrack === track) return;
+
+ activeTrack.removeAttribute('aria-current');
+ track.setAttribute('aria-current', 'true');
+ musicFrame.title = 'Яндекс Музыка — ' + track.querySelector('strong').textContent;
+ musicFrame.src = 'https://music.yandex.ru/iframe/#track/' + track.dataset.track;
+ musicOpen.href = track.href;
+
+ const player = musicFrame.getBoundingClientRect();
+ const headerBottom = $('.header').getBoundingClientRect().bottom;
+ if (event.detail > 0 && (player.top < headerBottom || player.bottom > window.innerHeight)) {
+  musicFrame.scrollIntoView({block: 'center'});
+ }
+});
