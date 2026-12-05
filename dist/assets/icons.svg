@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <symbol id="arrow-right" viewBox="0 0 24 24">
+    <path d="M4.5 12h14m-5.5-5.5 5.5 5.5-5.5 5.5"/>
+  </symbol>
+  <symbol id="arrow-left" viewBox="0 0 24 24">
+    <path d="M19.5 12h-14m5.5-5.5L5.5 12l5.5 5.5"/>
+  </symbol>
+  <symbol id="arrow-up" viewBox="0 0 24 24">
+    <path d="M12 19.5v-14M6.5 11 12 5.5l5.5 5.5"/>
+  </symbol>
+  <symbol id="arrow-down" viewBox="0 0 24 24">
+    <path d="M12 4.5v14M6.5 13l5.5 5.5 5.5-5.5"/>
+  </symbol>
+  <symbol id="arrow-external" viewBox="0 0 24 24">
+    <path d="M6 18 18 6M8 6h10v10"/>
+  </symbol>
+  <symbol id="close" viewBox="0 0 24 24">
+    <path d="m6 6 12 12M18 6 6 18"/>
+  </symbol>
+  <symbol id="pause" viewBox="0 0 24 24">
+    <path d="M9 5v14m6-14v14"/>
+  </symbol>
+  <symbol id="play" viewBox="0 0 24 24">
+    <path d="m8 5 11 7-11 7Z"/>
+  </symbol>
+</svg>

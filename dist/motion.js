@@ -31,10 +31,11 @@
   toggle.setAttribute('aria-pressed',String(paused));
   toggle.disabled=reduced.matches;
   toggle.setAttribute('aria-label',reduced.matches?'Анимации отключены настройками системы':paused?'Включить анимации':'Приостановить анимации');
-  toggle.querySelector('span').textContent=paused?'▶':'Ⅱ';
+  toggle.querySelector('use').setAttribute('href', paused ? 'assets/icons.svg#play' : 'assets/icons.svg#pause');
   breathToggle.disabled=paused;
   breathToggle.setAttribute('aria-pressed',String(paused||scenePaused));
-  breathToggle.innerHTML=`${paused?'Движение на паузе':scenePaused?'Продолжить движение':'Пауза в движении'} <span>${paused||scenePaused?'▶':'Ⅱ'}</span>`;
+  breathToggle.querySelector('.motion-label').textContent = paused ? 'Движение на паузе' : scenePaused ? 'Продолжить движение' : 'Пауза в движении';
+  breathToggle.querySelector('use').setAttribute('href', paused || scenePaused ? 'assets/icons.svg#play' : 'assets/icons.svg#pause');
   configureCursor();
   updateScroll();
  }
@@ -93,7 +94,7 @@
   document.body.classList.add('cursor-visible');
   document.body.classList.toggle('cursor-hover',!!event.target.closest('a,button,summary'));
   document.body.classList.toggle('cursor-photo',!!event.target.closest('.photo-target'));
-  ring.querySelector('span').textContent='СМОТРЕТЬ ↗';
+  ring.querySelector('span').textContent='СМОТРЕТЬ';
   dot.style.transform=`translate3d(${x}px,${y}px,0) translate(-50%,-50%)`;
   if(!ringFrame)ringFrame=requestAnimationFrame(moveRing);
  },{passive:true});
